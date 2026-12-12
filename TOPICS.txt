@@ -1,0 +1,6 @@
+puzzle
+sandbox
+simulation
+browser-game
+html5-canvas
+javascript
