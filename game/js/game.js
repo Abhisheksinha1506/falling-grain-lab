@@ -21,16 +21,29 @@
   window.addEventListener('mouseup', () => { inp.painting = false; });
   function title() {
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(6,10,14,0.85)'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#40c4ff'; ctx.font = 'bold 34px monospace'; ctx.textAlign = 'center';
-    ctx.fillText('FALLING GRAIN', W / 2, H / 2 - 60);
-    ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 20px monospace';
-    ctx.fillText('LAB', W / 2, H / 2 - 30);
-    ctx.fillStyle = '#b0bec5'; ctx.font = '12px monospace';
-    ctx.fillText('Pour, burn, freeze, mix', W / 2, H / 2 + 6);
-    ctx.fillStyle = '#eceff1'; ctx.font = '12px monospace';
-    ['drag to paint elements · keys 1-8 select, 0 erase', 'complete each EXPERIMENT goal', 'ENTER start · R restart'].forEach((l, i) => ctx.fillText(l, W / 2, H / 2 + 50 + i * 22));
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#101823'); g.addColorStop(1, '#070a10');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // lab bench silhouette + floating grains
+    ctx.fillStyle = '#0d1420'; ctx.fillRect(0, H - 120, W, 120);
+    ctx.fillStyle = 'rgba(64,196,255,0.15)'; ctx.fillRect(0, H - 120, W, 3);
+    const cols = ['#d9c9a8', '#2f7fd0', '#e25822', '#7fae3a', '#a8dff2'];
+    for (let i = 0; i < 60; i++) {
+      const x = (i * 137) % W, y = (i * 89 + performance.now() / 40) % (H - 140);
+      ctx.fillStyle = cols[i % cols.length]; ctx.globalAlpha = 0.5;
+      ctx.fillRect(x, y, 4, 4); ctx.globalAlpha = 1;
+    }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#40c4ff'; ctx.font = 'bold 44px "Trebuchet MS",sans-serif';
+    ctx.fillText('FALLING GRAIN', W / 2, H / 2 - 70);
+    ctx.fillStyle = '#ffd54f'; ctx.font = 'bold 30px "Trebuchet MS",sans-serif';
+    ctx.fillText('LAB', W / 2, H / 2 - 32);
+    ctx.fillStyle = '#9fb2c8'; ctx.font = '15px "Trebuchet MS",sans-serif';
+    ctx.fillText('Pour, burn, freeze, mix — a particle sandbox', W / 2, H / 2 + 8);
+    ctx.fillStyle = '#cfd8e3'; ctx.font = '14px "Trebuchet MS",sans-serif';
+    ['drag to paint elements · keys 1-8 select, 0 erase', 'complete each EXPERIMENT goal', 'ENTER start · R restart'].forEach((l, i) => ctx.fillText(l, W / 2, H / 2 + 60 + i * 26));
+    ctx.fillStyle = 'rgba(255,213,79,0.8)'; ctx.font = 'bold 15px "Trebuchet MS",sans-serif';
+    ctx.fillText('PRESS ENTER', W / 2, H / 2 + 160);
   }
   let last = performance.now();
   function frame(now) {
