@@ -8,6 +8,9 @@ A falling-sand sandbox with sand, water, fire, ice, oil and acid, and six experi
 
 **Play it:** https://falling-grain-lab.vercel.app
 
+
+![falling-grain-lab Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Falling-sand simulation** — a cellular-automata world on a
